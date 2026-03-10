@@ -1,0 +1,21 @@
+{
+  "name": "lnl-marketplace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Long Neck Legends Decentralized Marketplace — Metaplex Auction House",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "setup": "node scripts/setup-auction-house.js"
+  },
+  "dependencies": {
+    "@metaplex-foundation/js": "^0.20.1",
+    "@solana/web3.js": "^1.95.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "vite-plugin-singlefile": "^2.0.0"
+  }
+}

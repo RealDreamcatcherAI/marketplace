@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace | Long Neck Legends</title>
+  <meta name="description" content="Buy and sell Long Neck Legends NFTs peer-to-peer on Solana. Powered by Metaplex Auction House.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦒</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#040404;--card:#0b0b0b;--bdr:#141414;
+      --r:#FF003C;--ra:rgba(255,0,60,.18);--rb:rgba(255,0,60,.06);
+      --grn:#00FF88;--grna:rgba(0,255,136,.12);
+      --w:#eee;--g1:#888;--g2:#444;--g3:#1e1e1e;
+      --f:'Space Mono',monospace;--d:'Bebas Neue',sans-serif;--m:'Permanent Marker',cursive;
+    }
+    body{background:var(--bg);color:var(--w);font-family:var(--f);overflow-x:hidden}
+    a{color:var(--r);text-decoration:none}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#060606}::-webkit-scrollbar-thumb{background:var(--r);border-radius:3px}
+
+    @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    @keyframes glow{0%,100%{text-shadow:0 0 6px rgba(255,0,60,.4)}50%{text-shadow:0 0 18px rgba(255,0,60,.6),0 0 36px rgba(255,0,60,.2)}}
+    @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+    @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    .site-nav{position:sticky;top:0;z-index:200;background:rgba(4,4,4,.96);backdrop-filter:blur(20px);border-bottom:1px solid #111}
+    .site-nav-inner{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    .site-nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .site-nav .logo-icon{width:36px;height:36px;background:var(--r);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 0 10px var(--ra)}
+    .site-nav .logo span{font-family:var(--d);font-size:17px;letter-spacing:4px;color:#fff}
+    .nav-links{display:flex;gap:3px;flex-wrap:wrap}
+    .nav-links a{padding:7px 12px;border-radius:6px;font-family:var(--d);font-size:11px;letter-spacing:2px;color:var(--g1);border:1px solid transparent;transition:all .2s}
+    .nav-links a:hover{color:var(--r);background:var(--rb)}
+    .nav-links a.active{color:var(--r);background:var(--rb);border-color:rgba(255,0,60,.2)}
+    .nav-wallet{display:flex;align-items:center}
+
+    .ticker{background:var(--r);padding:3px 0;overflow:hidden;white-space:nowrap}
+    .ticker-inner{display:inline-block;animation:scroll 30s linear infinite}
+    .ticker span{font-family:var(--f);font-size:10px;color:#000;font-weight:700;letter-spacing:1px}
+
+    .nft-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:0 16px 30px;max-width:1400px;margin:0 auto}
+    .nft-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .3s}
+    .nft-card:hover{transform:translateY(-4px);box-shadow:0 0 28px var(--ra),0 14px 36px rgba(0,0,0,.6);border-color:rgba(255,0,60,.22)}
+    .nft-card:hover .nft-img{transform:scale(1.05)}
+    .nft-img-wrap{height:220px;background:#030303;overflow:hidden;position:relative}
+    .nft-img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+    .nft-info{padding:10px 12px 12px}
+    .nft-name{font-family:var(--d);font-size:13px;color:#fff;letter-spacing:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .nft-owner{font-size:9px;color:var(--g2);margin-top:3px}
+    .badge{position:absolute;top:7px;right:7px;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);padding:2px 8px;border-radius:4px;font-size:9px;font-weight:700}
+    .yours-badge{position:absolute;top:7px;left:7px;background:var(--grna);border:1px solid rgba(0,255,136,.2);padding:2px 7px;border-radius:4px;font-size:8px;color:var(--grn);font-weight:700}
+    .sk{background:linear-gradient(90deg,#111 25%,#1a1a1a 50%,#111 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px}
+    .spinner{width:32px;height:32px;border:3px solid #191919;border-top-color:var(--r);border-radius:50%;animation:spin .7s linear infinite;margin:40px auto}
+
+    .btn-primary{padding:12px 24px;background:var(--r);color:#fff;border:none;border-radius:8px;font-family:var(--d);font-size:15px;letter-spacing:3px;cursor:pointer;box-shadow:0 0 12px var(--ra);transition:all .2s;text-align:center;width:100%}
+    .btn-primary:hover{box-shadow:0 0 24px rgba(255,0,60,.4);transform:translateY(-1px)}
+    .btn-primary:disabled{opacity:.35;cursor:not-allowed;transform:none}
+    .btn-ghost{padding:10px 20px;background:transparent;border:1px solid rgba(255,0,60,.2);color:var(--r);border-radius:8px;font-family:var(--d);font-size:13px;letter-spacing:3px;cursor:pointer;transition:all .2s;text-align:center}
+    .btn-ghost:hover{background:var(--rb)}
+    .btn-ghost:disabled{opacity:.3;cursor:not-allowed}
+    .wallet-btn{padding:10px 16px;background:linear-gradient(135deg,#AB47FF,#7C3AED);border:none;border-radius:10px;color:#fff;font-family:var(--d);font-size:12px;letter-spacing:3px;cursor:pointer;box-shadow:0 0 12px rgba(124,58,237,.2);transition:all .2s;display:flex;align-items:center;gap:8px}
+    .wallet-btn:hover{box-shadow:0 0 22px rgba(124,58,237,.4)}
+    .conn-btn{padding:7px 12px;background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.18);border-radius:10px;color:var(--grn);font-family:var(--f);font-size:10px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s}
+    .conn-btn:hover{background:rgba(0,255,136,.1)}
+    .dot-sm{width:4px;height:4px;border-radius:50%;background:var(--grn);animation:pulse 2s infinite;display:inline-block}
+    .input{padding:10px 14px;background:#080808;border:1px solid #1c1c1c;border-radius:8px;color:var(--w);font-family:var(--f);font-size:12px;outline:none;transition:border .2s}
+    .input:focus{border-color:var(--r)}
+    .neon{color:var(--r);animation:glow 3s ease-in-out infinite}
+    .stat-card{text-align:center;padding:10px 14px;background:var(--card);border:1px solid var(--bdr);border-radius:10px;min-width:85px}
+    .tg{font-size:9px;padding:3px 8px;border-radius:4px;letter-spacing:1px;font-weight:700;white-space:nowrap}
+
+    .tab-btn{padding:8px 18px;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--g2);font-family:var(--d);font-size:13px;letter-spacing:3px;cursor:pointer;transition:all .2s}
+    .tab-btn:hover{color:var(--r)}
+    .tab-btn.active{color:var(--r);background:var(--rb);border-color:rgba(255,0,60,.2)}
+
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(14px);animation:fade .15s;padding:14px}
+    .modal{background:linear-gradient(145deg,#0c0c0c,#080808);border:1px solid #1c1c1c;border-radius:16px;max-width:860px;width:100%;display:flex;flex-wrap:wrap;overflow:hidden;max-height:92vh;overflow-y:auto;position:relative}
+    .modal-close{position:absolute;top:12px;right:12px;z-index:10;background:var(--rb);border:1px solid var(--r);color:var(--r);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;display:grid;place-items:center}
+    .modal-img{flex:1 1 340px;min-height:300px;background:#030303;display:flex;align-items:center;justify-content:center}
+    .modal-img img{width:100%;height:100%;object-fit:contain;max-height:460px}
+    .modal-info{flex:1 1 320px;padding:26px;min-width:260px}
+    .trait{background:var(--rb);border:1px solid rgba(255,0,60,.08);border-radius:6px;padding:5px 9px;font-size:10px;display:inline-block}
+    .trait-k{color:var(--g2)}.trait-v{color:var(--g1)}
+
+    .site-footer{border-top:1px solid #0e0e0e;padding:20px;text-align:center}
+    .site-footer a{color:var(--g2);margin:0 8px;font-size:10px;letter-spacing:2px;font-family:var(--d)}
+    .site-footer a:hover{color:var(--r)}
+
+    @media(max-width:600px){
+      .nav-links{gap:2px}.nav-links a{padding:5px 8px;font-size:9px;letter-spacing:1px}
+      .nft-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;padding:0 10px 24px}
+      .site-nav .logo span{font-size:14px;letter-spacing:3px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Site nav matching longnecklegends.xyz -->
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="/" class="logo">
+      <div class="logo-icon">🦒</div>
+      <span>LONG NECK LEGENDS</span>
+    </a>
+    <div class="nav-links">
+      <a href="/starternecks.html">STARTER NECKS</a>
+      <a href="/music.html">MUSIC</a>
+      <a href="/hotsaucemint.html">HOT SAUCE</a>
+      <a href="/store.html">STORE</a>
+      <a href="/marketplace.html" class="active">MARKETPLACE</a>
+      <a href="/dashboard.html">DASHBOARD</a>
+    </div>
+    <div class="nav-wallet" id="header-wallet-btn"></div>
+  </div>
+</nav>
+
+<!-- Scanline overlay -->
+<div style="position:fixed;inset:0;pointer-events:none;z-index:999;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.025) 2px,rgba(0,0,0,.025) 4px)"></div>
+
+<div id="app"></div>
+
+<script type="module" src="/src/main.js"></script>
+
+<!-- 
+  After build: vite compiles everything into a single
+  marketplace.html with all JS/CSS inlined.
+  Drop that file into your site. Done.
+-->
+</body>
+</html>
